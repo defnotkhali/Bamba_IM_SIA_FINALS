@@ -256,7 +256,20 @@ GET /api/reviews?movieId=3
 In Postman: open the **Params** tab, write the name in **Key** (for example `genreId`) and the value in **Value** (for example `10`). The URL updates by itself.
 
 ---
+Database Collections
 
+The data is saved in Firebase Firestore. Each resource has its own collection, and each record is a document. The document ID is the number ID as text (for example the movie with movieId 3 is the document 3 in the movies collection).
+
+Collection	Resource	ID field
+movies	Movies	movieId
+genres	Genres	genreId
+directors	Directors	directorId
+actors	Actors	actorId
+movieActors	Cast (actor in a movie)	movieActorId
+reviews	Reviews	reviewId
+counters	Helper collection for the ID numbers	-
+
+To see them: Firebase console > Firestore Database > Data.
 ## Movies ##
 
 ### List of movies ###
