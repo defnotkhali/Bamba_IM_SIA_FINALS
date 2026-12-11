@@ -34,7 +34,7 @@ Returns a list of movies. No authentication needed.
 Optional query parameters:
 
 - title: movies whose title contains the text (not case sensitive)
-- genreId: only movies of that genre
+- genreId: only movies that have that genre (a movie can have more than one genre)
 - directorId: only movies of that director
 - search: searches the movie title, genre name, director name or any actor in the cast
 
@@ -73,7 +73,7 @@ The request body needs to be in JSON format and include the following properties
 
  - `title` - String - Required
  - `releaseYear` - Integer (1888 to 2100) - Required
- - `genreId` - Integer - Required (the genre must exist)
+ - `genreId` - Integer, or a list of integers when the movie has more than one genre, for example `[1, 2]` - Required (every genre must exist)
  - `directorId` - Integer - Required (the director must exist)
  - `duration` - Number, in minutes (more than 0) - Required
  - `rating` - Number (0 to 10) - Required
@@ -99,7 +99,22 @@ Authorization: Bearer <YOUR TOKEN>
 }
 ```
 
-The response body will contain the new movie and its `movieId`.
+The response body will contain the new movie and its `movieId`. `genreId` is always returned as a list, for example `[1, 2]`.
+
+Example with two genres
+```
+POST /api/movies
+Authorization: Bearer <YOUR TOKEN>
+
+{
+  "title": "La La Land",
+  "releaseYear": 2016,
+  "genreId": [1, 2],
+  "directorId": 1,
+  "duration": 128,
+  "rating": 8
+}
+```
 
 ### Update a movie ###
 
@@ -175,7 +190,7 @@ PUT `/api/genres/:genreId` (send all properties) or PATCH `/api/genres/:genreId`
 
 DELETE `/api/genres/:genreId`. Requires authentication.
 
-A genre that is still used by a movie cannot be deleted (409).
+A genre that is still used by a movie (as one of its genres) cannot be deleted (409).
 
 ---
 
