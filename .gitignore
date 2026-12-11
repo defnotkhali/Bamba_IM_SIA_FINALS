@@ -1,8 +1,0 @@
-# Dependencies
-node_modules/
-
-# Firebase credentials
-credentials/
-
-# Environment variables
-.env
